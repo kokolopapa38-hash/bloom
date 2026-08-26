@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOOM — Haute Parfumerie & Couture Lipstick</title>
+  <meta name="description" content="A beauty brand film translated into a couture digital experience. A single red rose, reimagined into pure luxury lipstick.">
+
+  <!-- Google Fonts: Fraunces & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- GSAP & Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & CSS TOKENS
+       ========================================================================== */
+    :root {
+      --bg-dark: #0a0506;
+      --bg-surface: #140b0e;
+      --bg-elevated: #1e1115;
+      --text-ivory: #f5ece6;
+      --text-muted: rgba(245, 236, 230, 0.65);
+      --text-faint: rgba(245, 236, 230, 0.35);
+      --accent-gold: #c9a675;
+      --accent-gold-light: #e4c79f;
+      --accent-rose: #7a1128;
+      --accent-crimson: #a31636;
+      --border-subtle: rgba(201, 166, 117, 0.18);
+      --border-glow: rgba(201, 166, 117, 0.45);
+      --font-display: 'Fraunces', serif;
+      --font-sans: 'Inter', sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-dark);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: clip; /* CRITICAL: overflow-x: clip preserves sticky positioning */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      selection-background-color: var(--accent-rose);
+      selection-color: var(--text-ivory);
+    }
+
+    ::selection {
+      background-color: var(--accent-rose);
+      color: var(--text-ivory);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       FIXED NAVIGATION & PROGRESS BAR
+       ========================================================================== */
+    .progress-bar-container {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 2px;
+      height: 100vh;
+      z-index: 999;
+      background: rgba(201, 166, 117, 0.1);
+      pointer-events: none;
+    }
+
+    .progress-bar-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--accent-gold), #ffdfa9);
+      box-shadow: 0 0 10px rgba(201, 166, 117, 0.8);
+      transition: height 0.05s linear;
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.2rem 3.5rem;
+      z-index: 100;
+      pointer-events: none;
+      mix-blend-mode: difference;
+    }
+
+    .nav-brand {
+      pointer-events: auto;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-ivory);
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-brand:hover {
+      opacity: 0.8;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      pointer-events: auto;
+    }
+
+    .nav-link {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-ivory);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      background: rgba(201, 166, 117, 0.12);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      color: var(--text-ivory);
+      backdrop-filter: blur(8px);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .nav-cta-btn:hover {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 20px rgba(201, 166, 117, 0.4);
+    }
+
+    /* ==========================================================================
+       PRELOADER & AMBIENCE
+       ========================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #preloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      color: var(--text-ivory);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff, var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .loader-bar-wrap {
+      width: 220px;
+      height: 2px;
+      background: rgba(245, 236, 230, 0.1);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .loader-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
+      transition: width 0.15s ease-out;
+    }
+
+    .loader-count {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       SECTION 1: HERO CANVAS SCROLL SEQUENCE
+       ========================================================================== */
+    .hero-scroll-container {
+      position: relative;
+      height: 600vh; /* scroll travel distance */
+      background: var(--bg-dark);
+    }
+
+    .hero-sticky-stage {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .hero-overlay-radial {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 40%, rgba(10, 5, 6, 0.75) 90%),
+                  linear-gradient(180deg, rgba(10,5,6,0.5) 0%, transparent 20%, transparent 80%, var(--bg-dark) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Hero Text Layers */
+    .hero-text-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+
+    .hero-text-layer.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Text 1: BLOOM */
+    .hero-t1 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(4rem, 10vw, 110px);
+      line-height: 1;
+      color: var(--text-ivory);
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 50px rgba(201, 166, 117, 0.2);
+    }
+
+    /* Text 2: A rose, reimagined. */
+    .hero-t2 {
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.3rem, 2.5vw, 26px);
+      letter-spacing: 2px;
+      color: var(--text-ivory);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Text 3 & 4: Petals become pigment / Pigment becomes couture */
+    .hero-t3, .hero-t4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5.5vw, 60px);
+      line-height: 1.1;
+      color: var(--text-ivory);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Text 5: One shade. Every bloom. */
+    .hero-text-corner {
+      position: absolute;
+      top: 10%;
+      left: 8%;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+
+    .hero-text-corner.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-t5 {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-ivory);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-t5::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent-gold);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .scroll-mouse-icon {
+      width: 18px;
+      height: 28px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      padding-top: 5px;
+    }
+
+    .scroll-mouse-dot {
+      width: 3px;
+      height: 6px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+      animation: scrollPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(8px); opacity: 0.2; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       SECTION 2: STICKY BLOOM-TO-BULLET EXPLAINER
+       ========================================================================== */
+    .explainer-section {
+      position: relative;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .explainer-container {
+      display: flex;
+      position: relative;
+      width: 100%;
+    }
+
+    /* Sticky Left 50% */
+    .explainer-left {
+      width: 50%;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .explainer-media-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .explainer-stage-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .explainer-stage-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .explainer-img-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 35%, rgba(10, 5, 6, 0.8) 95%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .explainer-badge {
+      position: absolute;
+      bottom: 3rem;
+      left: 3.5rem;
+      z-index: 3;
+      padding: 0.6rem 1.2rem;
+      background: rgba(10, 5, 6, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .explainer-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-crimson);
+      box-shadow: 0 0 8px var(--accent-crimson);
+    }
+
+    /* Right 50% Panels */
+    .explainer-right {
+      width: 50%;
+    }
+
+    .explainer-panel {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5rem;
+      position: relative;
+    }
+
+    .panel-meta {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .panel-meta-line {
+      width: 30px;
+      height: 1px;
+      background: var(--accent-gold);
+    }
+
+    .panel-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      line-height: 1.1;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--text-ivory);
+    }
+
+    .panel-heading em {
+      font-style: italic;
+      color: var(--accent-gold-light);
+    }
+
+    .panel-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .panel-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 480px;
+      border-top: 1px solid rgba(245, 236, 230, 0.1);
+      padding-top: 1.8rem;
+    }
+
+    .panel-spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .panel-spec-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    .panel-spec-value {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-ivory);
+    }
+
+    /* ==========================================================================
+       SECTION 3: HORIZONTAL CRAFTSMANSHIP RAIL
+       ========================================================================== */
+    .rail-section-wrapper {
+      position: relative;
+      background: var(--bg-dark);
+      overflow: hidden;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .rail-header-strip {
+      padding: 4rem 4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .rail-header-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .rail-header-sub {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .horizontal-rail-pin {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .horizontal-rail-track {
+      display: flex;
+      gap: 2.5rem;
+      padding: 0 4rem;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .rail-card {
+      width: 75vw;
+      max-width: 780px;
+      height: 72vh;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .rail-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 30px 60px rgba(122, 17, 40, 0.25);
+    }
+
+    .rail-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    }
+
+    .rail-card:hover .rail-video-bg {
+      transform: scale(1.04);
+      filter: brightness(0.95);
+    }
+
+    .rail-card-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,5,6,0.3) 0%, transparent 40%, rgba(10,5,6,0.9) 100%);
+      z-index: 2;
+    }
+
+    .rail-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 3rem;
+      z-index: 3;
+    }
+
+    .rail-step-num {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--accent-gold);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .rail-step-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+      color: var(--text-ivory);
+    }
+
+    .rail-step-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       SECTION 4: PARALLAX STATEMENT
+       ========================================================================== */
+    .statement-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .statement-bg-image {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 100%;
+      height: 140%;
+      object-fit: cover;
+      z-index: 1;
+      filter: brightness(0.4) saturate(1.1);
+      will-change: transform;
+    }
+
+    .statement-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10,5,6,0.4) 20%, rgba(10,5,6,0.92) 85%);
+      z-index: 2;
+    }
+
+    .statement-content {
+      position: relative;
+      z-index: 3;
+      max-width: 960px;
+    }
+
+    .statement-tag {
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 2rem;
+      display: inline-block;
+    }
+
+    .statement-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      line-height: 1.25;
+      font-weight: 300;
+      color: var(--text-ivory);
+      margin-bottom: 2.5rem;
+    }
+
+    .statement-quote em {
+      color: var(--accent-gold-light);
+      font-style: normal;
+    }
+
+    .statement-author {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SECTION 5: REVERSE COLUMNS (COUTURE KINETICS)
+       ========================================================================== */
+    .reverse-columns-section {
+      position: relative;
+      padding: 10rem 4rem;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 6rem;
+    }
+
+    .section-intro-label {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-intro-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+    }
+
+    .reverse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .col-card {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      will-change: transform;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .col-card-media {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .col-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out-expo);
+    }
+
+    .col-card:hover .col-card-img {
+      transform: scale(1.05);
+    }
+
+    .col-card-content {
+      padding: 2.2rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .col-card-num {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .col-card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .col-card-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       SECTION 6: FINAL LOOK GRID
+       ========================================================================== */
+    .final-look-section {
+      padding: 8rem 4rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .look-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .look-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.5s var(--ease-out-expo), border-color 0.4s ease, box-shadow 0.5s ease;
+    }
+
+    .look-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-glow);
+      box-shadow: 0 25px 50px rgba(122, 17, 40, 0.25);
+    }
+
+    .look-media-box {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .look-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .look-card:hover .look-media-img {
+      transform: scale(1.04);
+    }
+
+    .look-badge {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(10, 5, 6, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      backdrop-filter: blur(8px);
+    }
+
+    .look-details {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .look-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .look-copy {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .look-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(245, 236, 230, 0.08);
+      padding-top: 1.5rem;
+    }
+
+    .look-price {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--accent-gold-light);
+    }
+
+    .look-btn {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      background: rgba(201, 166, 117, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .look-btn:hover {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      border-color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       SECTION 7: SHADE RANGE (EXPANSION)
+       ========================================================================== */
+    .shades-section {
+      padding: 8rem 4rem;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .shades-hero-img-wrap {
+      max-width: 1200px;
+      margin: 4rem auto;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .shades-hero-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      filter: brightness(0.95);
+    }
+
+    .shades-swatch-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 1.5rem 1.8rem;
+      width: 180px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .swatch-card:hover, .swatch-card.active {
+      border-color: var(--accent-gold);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(201, 166, 117, 0.2);
+    }
+
+    .swatch-pill {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4), 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .swatch-name {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-ivory);
+    }
+
+    .swatch-tone {
+      font-size: 10px;
+      color: var(--text-faint);
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================================================
+       SECTION 8: THE RITUAL & THE CASE (EXPANSION)
+       ========================================================================== */
+    .ritual-section {
+      padding: 8rem 4rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .ritual-media-wrap {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      aspect-ratio: 16/10;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    }
+
+    .ritual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ritual-copy-box {
+      padding: 2rem 0;
+    }
+
+    .ritual-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .case-section {
+      padding: 8rem 4rem;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .case-media-wrap {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 16/10;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    }
+
+    .case-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       SECTION 9: VIP SALON NEWSLETTER
+       ========================================================================== */
+    .newsletter-section {
+      position: relative;
+      min-height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6rem 2rem;
+      overflow: hidden;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .newsletter-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.32) saturate(1.1);
+    }
+
+    .newsletter-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10,5,6,0.6) 0%, rgba(10,5,6,0.95) 90%);
+    }
+
+    .newsletter-card {
+      position: relative;
+      z-index: 3;
+      max-width: 650px;
+      width: 100%;
+      background: rgba(20, 11, 14, 0.85);
+      border: 1px solid var(--border-glow);
+      border-radius: 6px;
+      padding: 4.5rem 3.5rem;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(122, 17, 40, 0.3);
+    }
+
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .newsletter-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.8rem;
+      position: relative;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: rgba(10, 5, 6, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 1rem 1.8rem;
+      color: var(--text-ivory);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 15px rgba(201, 166, 117, 0.3);
+    }
+
+    .newsletter-submit {
+      padding: 1rem 2rem;
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .newsletter-submit:hover {
+      background: #ffdfa9;
+      box-shadow: 0 0 20px rgba(201, 166, 117, 0.6);
+      transform: scale(1.02);
+    }
+
+    .newsletter-toast {
+      margin-top: 1.2rem;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      display: none;
+    }
+
+    /* ==========================================================================
+       SECTION 10: FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: #050203;
+      border-top: 1px solid rgba(245, 236, 230, 0.08);
+      padding: 6rem 4rem 3rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      max-width: 1400px;
+      margin: 0 auto 5rem;
+    }
+
+    .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-style: italic;
+      letter-spacing: 2px;
+      color: var(--text-ivory);
+    }
+
+    .footer-tagline {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.3s ease, padding-left 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(245, 236, 230, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-faint);
+    }
+
+    /* Modal Quickview */
+    .quickview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 6, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      padding: 2rem;
+    }
+
+    .quickview-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: 6px;
+      max-width: 600px;
+      width: 100%;
+      padding: 3rem;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .site-nav { padding: 1.5rem 2rem; }
+      .explainer-container { flex-direction: column; }
+      .explainer-left { width: 100%; height: 60vh; position: relative; top: 0; }
+      .explainer-right { width: 100%; }
+      .reverse-grid, .look-grid, .ritual-grid, .case-grid, .footer-top { grid-template-columns: 1fr; gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div id="preloader">
+    <div class="loader-title">BLOOM</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar-fill"></div>
+    </div>
+    <div class="loader-count" id="loader-count-text">Preloading Experience 0%</div>
+  </div>
+
+  <!-- Global Progress Tracker -->
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="global-progress-fill"></div>
+  </div>
+
+  <!-- Fixed Luxury Navigation -->
+  <nav class="site-nav" aria-label="Main Navigation">
+    <a href="#" class="nav-brand">BLOOM</a>
+    <div class="nav-actions">
+      <a href="#explainer" class="nav-link">Craft</a>
+      <a href="#shades" class="nav-link">Shades</a>
+      <a href="#ritual" class="nav-link">Ritual</a>
+      <button class="nav-cta-btn" onclick="openShopModal()">Shop Now</button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       SECTION 1: HERO CANVAS SCROLL SEQUENCE
+       ========================================================================= -->
+  <section class="hero-scroll-container" id="hero-scroll-section">
+    <div class="hero-sticky-stage">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-overlay-radial"></div>
+
+      <!-- Text Overlay 1: 0.05 - 0.15 -->
+      <div class="hero-text-layer" id="layer-t1">
+        <h1 class="hero-t1">BLOOM</h1>
+      </div>
+
+      <!-- Text Overlay 2: 0.20 - 0.30 -->
+      <div class="hero-text-layer" id="layer-t2">
+        <p class="hero-t2">A rose, reimagined.</p>
+      </div>
+
+      <!-- Text Overlay 3: 0.40 - 0.50 -->
+      <div class="hero-text-layer" id="layer-t3">
+        <h2 class="hero-t3">Petals become pigment.</h2>
+      </div>
+
+      <!-- Text Overlay 4: 0.60 - 0.70 -->
+      <div class="hero-text-layer" id="layer-t4">
+        <h2 class="hero-t4">Pigment becomes couture.</h2>
+      </div>
+
+      <!-- Text Overlay 5: 0.80 - 0.90 -->
+      <div class="hero-text-corner" id="layer-t5">
+        <div class="hero-t5">One shade. Every bloom.</div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-hint" id="hero-scroll-hint">
+        <div class="scroll-mouse-icon">
+          <div class="scroll-mouse-dot"></div>
+        </div>
+        <span>Scroll to Unveil</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: STICKY BLOOM-TO-BULLET EXPLAINER
+       ========================================================================= -->
+  <section class="explainer-section" id="explainer">
+    <div class="explainer-container">
+      
+      <!-- Left 50% Sticky Visual -->
+      <div class="explainer-left">
+        <div class="explainer-media-wrapper">
+          <img src="images/lipstick-01-rose-small-bud.jpeg" alt="Rose bud origin" class="explainer-stage-img active" id="explainer-img-1">
+          <img src="images/lipstick-05-rose-full-bloom.jpeg" alt="Rose in full bloom" class="explainer-stage-img" id="explainer-img-2">
+          <img src="images/lipstick-07-pigment-mold.jpeg" alt="Pigment poured into mold" class="explainer-stage-img" id="explainer-img-3">
+          <img src="images/lipstick-08-finished-standing.jpeg" alt="Finished lipstick standing" class="explainer-stage-img" id="explainer-img-4">
+          <div class="explainer-img-vignette"></div>
+          <div class="explainer-badge" id="explainer-stage-badge">
+            <span class="explainer-badge-dot"></span>
+            <span id="explainer-badge-text">STAGE 01 — THE BLOOM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 50% 4x 100vh Story Panels -->
+      <div class="explainer-right">
+        
+        <!-- Panel 1 -->
+        <div class="explainer-panel" data-stage="1" data-badge="STAGE 01 — THE BLOOM">
+          <div class="panel-meta">
+            <span>01 / 04</span>
+            <div class="panel-meta-line"></div>
+            <span>Botanical Genesis</span>
+          </div>
+          <h2 class="panel-heading">THE <em>BLOOM</em></h2>
+          <p class="panel-body">
+            A single red rose, cultivated in high-altitude volcanic soil for singular chromatic density. Unbroken petals harbor rich, velvety moisture, held in suspension until the exact moment of extraction.
+          </p>
+          <div class="panel-specs-grid">
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Cultivar</span>
+              <span class="panel-spec-value">Grand Crimson Rosa</span>
+            </div>
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Pigment Saturation</span>
+              <span class="panel-spec-value">98.4% Pure Red</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="explainer-panel" data-stage="2" data-badge="STAGE 02 — THE RELEASE">
+          <div class="panel-meta">
+            <span>02 / 04</span>
+            <div class="panel-meta-line"></div>
+            <span>Alchemical Shift</span>
+          </div>
+          <h2 class="panel-heading">THE <em>RELEASE</em></h2>
+          <p class="panel-body">
+            As the bloom detaches, delicate organic membranes dissolve naturally under controlled shear, liquefying into an ultra-concentrated crimson pigment bath without artificial synthetic binders.
+          </p>
+          <div class="panel-specs-grid">
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Extraction Method</span>
+              <span class="panel-spec-value">Cold Ultrasonic Shear</span>
+            </div>
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Viscosity Index</span>
+              <span class="panel-spec-value">Silken Fluidity</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3 -->
+        <div class="explainer-panel" data-stage="3" data-badge="STAGE 03 — THE FORM">
+          <div class="panel-meta">
+            <span>03 / 04</span>
+            <div class="panel-meta-line"></div>
+            <span>Architectural Cast</span>
+          </div>
+          <h2 class="panel-heading">THE <em>FORM</em></h2>
+          <p class="panel-body">
+            Molten botanical essence is cold-cast into micro-engineered chrome chambers. As the alloy chills, the pure pigment crystallizes into a razor-sharp, velvet-matte bullet with architectural precision.
+          </p>
+          <div class="panel-specs-grid">
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Mold Precision</span>
+              <span class="panel-spec-value">0.02mm Tolerance</span>
+            </div>
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Finish</span>
+              <span class="panel-spec-value">Cashmere Matte Bullet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4 -->
+        <div class="explainer-panel" data-stage="4" data-badge="STAGE 04 — THE FINISH">
+          <div class="panel-meta">
+            <span>04 / 04</span>
+            <div class="panel-meta-line"></div>
+            <span>Sensorial Contact</span>
+          </div>
+          <h2 class="panel-heading">THE <em>FINISH</em></h2>
+          <p class="panel-body">
+            One continuous, unbroken ritual. In a single sensual glide, the bullet melts against warm skin, leaving an indelible satin-matte statement that moves seamlessly from day to night.
+          </p>
+          <div class="panel-specs-grid">
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Wear Duration</span>
+              <span class="panel-spec-value">16 Hours Weightless</span>
+            </div>
+            <div class="panel-spec-item">
+              <span class="panel-spec-label">Hydration</span>
+              <span class="panel-spec-value">Triple Rose Lipid Matrix</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: HORIZONTAL CRAFTSMANSHIP RAIL
+       ========================================================================= -->
+  <section class="rail-section-wrapper" id="craftsmanship-rail">
+    <div class="rail-header-strip">
+      <h2 class="rail-header-title">The Cinema of Craft</h2>
+      <div class="rail-header-sub">Scroll Horizontally &rarr;</div>
+    </div>
+
+    <div class="horizontal-rail-pin">
+      <div class="horizontal-rail-track" id="horizontal-track">
+        
+        <!-- Rail Card 1 -->
+        <div class="rail-card">
+          <video class="rail-video-bg" autoplay muted loop playsinline src="videos/lipstick-v03-petals-release.mp4"></video>
+          <div class="rail-card-vignette"></div>
+          <div class="rail-card-content">
+            <span class="rail-step-num">01 / PETAL DETACHMENT</span>
+            <h3 class="rail-step-title">Velvet Weight in Motion</h3>
+            <p class="rail-step-desc">Each petal is released in zero-stress atmospheric chambers, preserving the delicate moisture structure of natural rose membranes.</p>
+          </div>
+        </div>
+
+        <!-- Rail Card 2 -->
+        <div class="rail-card">
+          <video class="rail-video-bg" autoplay muted loop playsinline src="videos/lipstick-v04-pigment-forms.mp4"></video>
+          <div class="rail-card-vignette"></div>
+          <div class="rail-card-content">
+            <span class="rail-step-num">02 / MOLTEN INFUSION</span>
+            <h3 class="rail-step-title">Viscous Botanical Stream</h3>
+            <p class="rail-step-desc">Micro-filtered pigment flows into precision-tooled chrome chambers, balancing temperature and pressure for pure opacity.</p>
+          </div>
+        </div>
+
+        <!-- Rail Card 3 -->
+        <div class="rail-card">
+          <video class="rail-video-bg" autoplay muted loop playsinline src="videos/lipstick-v05-lipstick-sets.mp4"></video>
+          <div class="rail-card-vignette"></div>
+          <div class="rail-card-content">
+            <span class="rail-step-num">03 / CRYO-CRYSTALLIZATION</span>
+            <h3 class="rail-step-title">The Architectural Bullet</h3>
+            <p class="rail-step-desc">Retracting chrome reveals a monolithic velvet silhouette. An edge honed to define lips with single-stroke precision.</p>
+          </div>
+        </div>
+
+        <!-- Rail Card 4 -->
+        <div class="rail-card">
+          <video class="rail-video-bg" autoplay muted loop playsinline src="videos/lipstick-v06-hand-picks-up.mp4"></video>
+          <div class="rail-card-vignette"></div>
+          <div class="rail-card-content">
+            <span class="rail-step-num">04 / THE ELEVATION</span>
+            <h3 class="rail-step-title">The Tactile Weight</h3>
+            <p class="rail-step-desc">Machined aluminum core with a balanced magnetic closure that opens with a signature tactile resonance.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: PARALLAX STATEMENT
+       ========================================================================= -->
+  <section class="statement-section" id="statement">
+    <img src="images/lipstick-08-finished-standing.jpeg" alt="Standing lipstick parallax" class="statement-bg-image" id="statement-bg">
+    <div class="statement-vignette"></div>
+    <div class="statement-content">
+      <span class="statement-tag">Maison Philosophy</span>
+      <blockquote class="statement-quote">
+        &ldquo;Formulated not merely to color, but to <em>command</em>. Pure botanical power, sculpted into pure luxury.&rdquo;
+      </blockquote>
+      <div class="statement-author">— BLOOM Atelier de Beauté, Paris</div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: REVERSE COLUMNS (COUTURE KINETICS)
+       ========================================================================= -->
+  <section class="reverse-columns-section" id="kinetics">
+    <div class="section-intro">
+      <span class="section-intro-label">Motion Synthesis</span>
+      <h2 class="section-intro-heading">Every Phase Captured in Cinema</h2>
+    </div>
+
+    <div class="reverse-grid">
+      
+      <!-- Col 1 (Moving Up) -->
+      <div class="col-card col-parallax-up">
+        <div class="col-card-media">
+          <img src="images/lipstick-06-petals-falling.jpeg" alt="Petals falling" class="col-card-img">
+        </div>
+        <div class="col-card-content">
+          <div class="col-card-num">PHASE I</div>
+          <h3 class="col-card-title">The Suspension</h3>
+          <p class="col-card-text">Free-floating crimson petals bathed in single-source softbox studio lighting.</p>
+        </div>
+      </div>
+
+      <!-- Col 2 (Moving Down) -->
+      <div class="col-card col-parallax-down">
+        <div class="col-card-media">
+          <img src="images/lipstick-07-pigment-mold.jpeg" alt="Molten pigment in mold" class="col-card-img">
+        </div>
+        <div class="col-card-content">
+          <div class="col-card-num">PHASE II</div>
+          <h3 class="col-card-title">The Fusion</h3>
+          <p class="col-card-text">High-viscosity molten pigment settling into mirror-polished chrome geometry.</p>
+        </div>
+      </div>
+
+      <!-- Col 3 (Moving Up) -->
+      <div class="col-card col-parallax-up">
+        <div class="col-card-media">
+          <img src="images/lipstick-09-hand-picking-up.jpeg" alt="Hand lifting lipstick" class="col-card-img">
+        </div>
+        <div class="col-card-content">
+          <div class="col-card-num">PHASE III</div>
+          <h3 class="col-card-title">The Gesture</h3>
+          <p class="col-card-text">Flawless ergonomic balance between metal casing and delicate fingertip control.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: FINAL LOOK GRID
+       ========================================================================= -->
+  <section class="final-look-section" id="final-look">
+    <div class="section-intro">
+      <span class="section-intro-label">The Artifacts</span>
+      <h2 class="section-intro-heading">Couture Elements in Focus</h2>
+    </div>
+
+    <div class="look-grid">
+      
+      <!-- Card 1: THE BULLET -->
+      <div class="look-card">
+        <div class="look-media-box">
+          <img src="images/lipstick-08-finished-standing.jpeg" alt="The Bullet" class="look-media-img">
+          <span class="look-badge">The Core</span>
+        </div>
+        <div class="look-details">
+          <div>
+            <h3 class="look-name">THE BULLET</h3>
+            <p class="look-copy">Micro-molded with a custom faceted drop teardrop tip for instinctive lip contouring and razor-sharp architectural edges.</p>
+          </div>
+          <div class="look-footer">
+            <span class="look-price">$58</span>
+            <button class="look-btn" onclick="openShopModal('THE BULLET')">Acquire</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: THE PICKUP -->
+      <div class="look-card">
+        <div class="look-media-box">
+          <img src="images/lipstick-09-hand-picking-up.jpeg" alt="The Pickup" class="look-media-img">
+          <span class="look-badge">The Touch</span>
+        </div>
+        <div class="look-details">
+          <div>
+            <h3 class="look-name">THE PICKUP</h3>
+            <p class="look-copy">Weighted aerospace-grade lacquer tube designed to feel substantial in hand, delivering a reassuring magnetic snap.</p>
+          </div>
+          <div class="look-footer">
+            <span class="look-price">$58</span>
+            <button class="look-btn" onclick="openShopModal('THE PICKUP')">Acquire</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: THE FINISH -->
+      <div class="look-card">
+        <div class="look-media-box">
+          <img src="images/lipstick-10-woman-applying-front.jpeg" alt="The Finish" class="look-media-img">
+          <span class="look-badge">The Expression</span>
+        </div>
+        <div class="look-details">
+          <div>
+            <h3 class="look-name">THE FINISH</h3>
+            <p class="look-copy">One glide delivers complete high-impact saturation with a hydrating botanical finish that lasts from evening to dawn.</p>
+          </div>
+          <div class="look-footer">
+            <span class="look-price">$58</span>
+            <button class="look-btn" onclick="openShopModal('THE FINISH')">Acquire</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 7: SHADE RANGE COLLECTION (EXPANSION)
+       ========================================================================= -->
+  <section class="shades-section" id="shades">
+    <div class="section-intro">
+      <span class="section-intro-label">Chromatic Spectrum</span>
+      <h2 class="section-intro-heading">Five Distinct Expressions of the Rose</h2>
+    </div>
+
+    <div class="shades-hero-img-wrap">
+      <img src="images/lipstick-shades-lineup.jpg" alt="Five shade lineup" class="shades-hero-img" id="shades-hero">
+    </div>
+
+    <div class="shades-swatch-row">
+      
+      <div class="swatch-card active" onclick="selectSwatch(this, '01 CRIMSON BLOOM', '#8E0E25')">
+        <div class="swatch-pill" style="background: #8E0E25;"></div>
+        <span class="swatch-name">01 Crimson Bloom</span>
+        <span class="swatch-tone">The Iconic Hero Red</span>
+      </div>
+
+      <div class="swatch-card" onclick="selectSwatch(this, '02 VELVET BERRY', '#5A1224')">
+        <div class="swatch-pill" style="background: #5A1224;"></div>
+        <span class="swatch-name">02 Velvet Berry</span>
+        <span class="swatch-tone">Deep Wine Plum</span>
+      </div>
+
+      <div class="swatch-card" onclick="selectSwatch(this, '03 ROSE NUDE', '#B36B6D')">
+        <div class="swatch-pill" style="background: #B36B6D;"></div>
+        <span class="swatch-name">03 Rose Nude</span>
+        <span class="swatch-tone">Cashmere Petal</span>
+      </div>
+
+      <div class="swatch-card" onclick="selectSwatch(this, '04 CORAL SUNSET', '#D34A3E')">
+        <div class="swatch-pill" style="background: #D34A3E;"></div>
+        <span class="swatch-name">04 Coral Sunset</span>
+        <span class="swatch-tone">Vibrant Warm Rose</span>
+      </div>
+
+      <div class="swatch-card" onclick="selectSwatch(this, '05 ROYAL BURGUNDY', '#3E0D19')">
+        <div class="swatch-pill" style="background: #3E0D19;"></div>
+        <span class="swatch-name">05 Royal Burgundy</span>
+        <span class="swatch-tone">Nocturne Couture</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 8: THE RITUAL & THE CASE (EXPANSION)
+       ========================================================================= -->
+  <section class="ritual-section" id="ritual">
+    <div class="ritual-grid">
+      <div class="ritual-media-wrap">
+        <img src="images/lipstick-lifestyle-ritual.jpg" alt="Vanity mirror ritual" class="ritual-img">
+      </div>
+      <div class="ritual-copy-box">
+        <span class="section-intro-label">The Intimate Routine</span>
+        <h2 class="ritual-heading">A Sacred Moment Before the World</h2>
+        <p class="panel-body">
+          Application is more than beauty—it is intentional poise. As warm incandescent vanity light reflects against cool marble, the magnetic cap releases with a quiet, satisfying weight. In two gentle strokes, confidence is restored.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" id="the-case">
+    <div class="case-grid">
+      <div class="ritual-copy-box">
+        <span class="section-intro-label">Atelier Packaging</span>
+        <h2 class="ritual-heading">Architecture in Black & Gold</h2>
+        <p class="panel-body">
+          Housed in a piano-black lacquer shell stamped with our signature 24-karat gold seal. Engineered with a precision counterweight so it rests upright on any vanity surface.
+        </p>
+        <button class="nav-cta-btn" onclick="openShopModal('LIPSTICK + CASE')">Explore The Case</button>
+      </div>
+      <div class="case-media-wrap">
+        <img src="images/lipstick-capped-box.jpg" alt="Capped lipstick and luxury box" class="case-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 9: VIP SALON NEWSLETTER
+       ========================================================================= -->
+  <section class="newsletter-section" id="vip-salon">
+    <img src="images/lipstick-10-woman-applying-front.jpeg" alt="Model applying lipstick background" class="newsletter-bg">
+    <div class="newsletter-overlay"></div>
+    <div class="newsletter-card">
+      <span class="section-intro-label">Private Membership</span>
+      <h2 class="newsletter-title">Enter the BLOOM Salon</h2>
+      <p class="newsletter-subtitle">
+        Receive private previews of limited seasonal harvest shades, bespoke monogramming privileges, and invitations to intimate atelier events.
+      </p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" class="newsletter-input" placeholder="Your email address..." required id="newsletter-email">
+        <button type="submit" class="newsletter-submit">Request Entry</button>
+      </form>
+      <div class="newsletter-toast" id="newsletter-toast">✓ Your private invitation has been dispatched.</div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 10: FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-logo">BLOOM</div>
+        <p class="footer-tagline">
+          Haute Parfumerie & Couture Beauty. Reimagining the red rose into timeless cosmetic art.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Maison</h4>
+        <ul class="footer-links">
+          <li><a href="#hero-scroll-section">The Vision</a></li>
+          <li><a href="#explainer">Botanical Process</a></li>
+          <li><a href="#craftsmanship-rail">Atelier Cinema</a></li>
+          <li><a href="#statement">Philosophy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Collection</h4>
+        <ul class="footer-links">
+          <li><a href="#shades">01 Crimson Bloom</a></li>
+          <li><a href="#shades">02 Velvet Berry</a></li>
+          <li><a href="#shades">03 Rose Nude</a></li>
+          <li><a href="#the-case">The Bespoke Case</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Client Care</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" onclick="openShopModal()">Concierge Service</a></li>
+          <li><a href="javascript:void(0)" onclick="openShopModal()">Bespoke Engraving</a></li>
+          <li><a href="javascript:void(0)">Global Delivery</a></li>
+          <li><a href="javascript:void(0)">Privacy & Ethics</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 BLOOM MAISON DE BEAUTÉ. ALL RIGHTS RESERVED.</span>
+      <span>PARIS &bull; NEW YORK &bull; TOKYO &bull; MILAN</span>
+    </div>
+  </footer>
+
+  <!-- Quickview Modal -->
+  <div class="quickview-modal" id="shop-modal" onclick="closeShopModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeShopModal()">&times;</button>
+      <span class="section-intro-label" style="margin-bottom:0.5rem;">Couture Checkout</span>
+      <h3 class="panel-heading" style="font-size: 2rem; margin-bottom: 1rem;" id="modal-product-title">BLOOM ROUGE COUTURE</h3>
+      <p class="panel-body" style="margin: 0 auto 2rem; font-size: 0.95rem;">
+        Complete with handcrafted black lacquer casing, 24K gold engraved logo cap, and your choice of custom velvet pouch.
+      </p>
+      <div style="font-size: 1.8rem; font-weight: 500; color: var(--accent-gold); margin-bottom: 2rem;">$58.00 USD</div>
+      <button class="newsletter-submit" style="width: 100%; padding: 1.2rem;" onclick="alert('Order placed successfully! Thank you for experiencing BLOOM.')">Acquire Complimentary Gift Wrap</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT LOGIC: GSAP, LENIS, CANVAS IMAGE SEQUENCE
+       ========================================================================= -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. LENIS SMOOTH SCROLL & GSAP SYNC
+       -------------------------------------------------------------------------- */
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      smoothWheel: true,
+      lerp: 0.08,
+      autoRaf: false
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    /* --------------------------------------------------------------------------
+       2. GLOBAL PROGRESS BAR
+       -------------------------------------------------------------------------- */
+    const globalProgressBar = document.getElementById('global-progress-fill');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      globalProgressBar.style.height = scrollPercent + '%';
+    }, { passive: true });
+
+    /* --------------------------------------------------------------------------
+       3. HERO CANVAS IMAGE SEQUENCE (976 FRAMES)
+       -------------------------------------------------------------------------- */
+    const TOTAL_FRAMES = 976;
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    const heroContainer = document.getElementById('hero-scroll-section');
+
+    const frames = new Array(TOTAL_FRAMES);
+    let loadedCount = 0;
+    let currentFrameIndex = 0;
+
+    // Helper: pad frame number to 4 digits
+    function getFramePath(index) {
+      const padded = String(index + 1).padStart(4, '0');
+      return `frames/frame_${padded}.jpg`;
+    }
+
+    // Set canvas dimensions with device pixel ratio
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      renderCurrentFrame();
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // Draw frame on canvas with aspect ratio "cover"
+    function renderFrame(img) {
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+      
+      const cWidth = canvas.width;
+      const cHeight = canvas.height;
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
+
+      const scale = Math.max(cWidth / imgWidth, cHeight / imgHeight);
+      const renderW = imgWidth * scale;
+      const renderH = imgHeight * scale;
+      const offsetX = (cWidth - renderW) / 2;
+      const offsetY = (cHeight - renderH) / 2;
+
+      ctx.clearRect(0, 0, cWidth, cHeight);
+      ctx.drawImage(img, offsetX, offsetY, renderW, renderH);
+    }
+
+    function renderCurrentFrame() {
+      const frameImg = frames[currentFrameIndex];
+      if (frameImg && frameImg.complete) {
+        renderFrame(frameImg);
+      }
+    }
+
+    // Preloader elements
+    const preloader = document.getElementById('preloader');
+    const loaderBarFill = document.getElementById('loader-bar-fill');
+    const loaderCountText = document.getElementById('loader-count-text');
+
+    // Priority loading: load first 60 frames immediately, then stream the rest
+    const INITIAL_BURST = 60;
+
+    function initPreload() {
+      resizeCanvas();
+
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.src = getFramePath(i);
+        img.onload = () => {
+          loadedCount++;
+          frames[i] = img;
+
+          // Update preloader UI based on initial burst or overall
+          const progress = Math.min(100, Math.floor((loadedCount / INITIAL_BURST) * 100));
+          loaderBarFill.style.width = progress + '%';
+          loaderCountText.textContent = `Preloading Experience ${progress}%`;
+
+          // When the first frame is ready, draw immediately
+          if (i === 0) renderFrame(img);
+
+          // Once initial burst is loaded, unlock site
+          if (loadedCount === INITIAL_BURST) {
+            setTimeout(() => {
+              preloader.classList.add('loaded');
+              ScrollTrigger.refresh();
+            }, 300);
+          }
+        };
+        img.onerror = () => {
+          loadedCount++;
+          if (loadedCount >= INITIAL_BURST && !preloader.classList.contains('loaded')) {
+            preloader.classList.add('loaded');
+            ScrollTrigger.refresh();
+          }
+        };
+        frames[i] = img;
+      }
+    }
+
+    initPreload();
+
+    /* --------------------------------------------------------------------------
+       4. HERO SCROLL-TRIGGER & DYNAMIC TEXT OVERLAYS
+       -------------------------------------------------------------------------- */
+    const layerT1 = document.getElementById('layer-t1');
+    const layerT2 = document.getElementById('layer-t2');
+    const layerT3 = document.getElementById('layer-t3');
+    const layerT4 = document.getElementById('layer-t4');
+    const layerT5 = document.getElementById('layer-t5');
+    const scrollHint = document.getElementById('hero-scroll-hint');
+
+    ScrollTrigger.create({
+      trigger: heroContainer,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.1,
+      onUpdate: (self) => {
+        const progress = self.progress;
+
+        // Calculate target frame index
+        const frameIndex = Math.min(
+          TOTAL_FRAMES - 1,
+          Math.max(0, Math.floor(progress * (TOTAL_FRAMES - 1)))
+        );
+
+        if (frameIndex !== currentFrameIndex) {
+          currentFrameIndex = frameIndex;
+          renderCurrentFrame();
+        }
+
+        // Hide scroll hint once user starts scrolling
+        if (progress > 0.02) {
+          scrollHint.style.opacity = '0';
+        } else {
+          scrollHint.style.opacity = '1';
+        }
+
+        // Text Layer 1: 0.05 - 0.15 (BLOOM)
+        layerT1.classList.toggle('active', progress >= 0.05 && progress <= 0.15);
+
+        // Text Layer 2: 0.20 - 0.30 (A rose, reimagined.)
+        layerT2.classList.toggle('active', progress >= 0.20 && progress <= 0.30);
+
+        // Text Layer 3: 0.40 - 0.50 (Petals become pigment.)
+        layerT3.classList.toggle('active', progress >= 0.40 && progress <= 0.50);
+
+        // Text Layer 4: 0.60 - 0.70 (Pigment becomes couture.)
+        layerT4.classList.toggle('active', progress >= 0.60 && progress <= 0.70);
+
+        // Text Layer 5: 0.80 - 0.90 (One shade. Every bloom.)
+        layerT5.classList.toggle('active', progress >= 0.80 && progress <= 0.90);
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       5. STICKY BLOOM-TO-BULLET EXPLAINER (IntersectionObserver)
+       -------------------------------------------------------------------------- */
+    const panelImages = [
+      document.getElementById('explainer-img-1'),
+      document.getElementById('explainer-img-2'),
+      document.getElementById('explainer-img-3'),
+      document.getElementById('explainer-img-4')
+    ];
+    const badgeText = document.getElementById('explainer-badge-text');
+    const explainerPanels = document.querySelectorAll('.explainer-panel');
+
+    const panelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const stage = parseInt(entry.target.getAttribute('data-stage'), 10) - 1;
+          const badge = entry.target.getAttribute('data-badge');
+
+          panelImages.forEach((img, idx) => {
+            img.classList.toggle('active', idx === stage);
+          });
+
+          if (badge && badgeText) {
+            badgeText.textContent = badge;
+          }
+        }
+      });
+    }, {
+      threshold: 0.55
+    });
+
+    explainerPanels.forEach(panel => panelObserver.observe(panel));
+
+    /* --------------------------------------------------------------------------
+       6. HORIZONTAL CRAFTSMANSHIP RAIL (GSAP PINNED HORIZONTAL)
+       -------------------------------------------------------------------------- */
+    const railTrack = document.getElementById('horizontal-track');
+    const railWrapper = document.getElementById('craftsmanship-rail');
+
+    function getTrackScrollWidth() {
+      return -(railTrack.scrollWidth - window.innerWidth + 120);
+    }
+
+    gsap.to(railTrack, {
+      x: () => getTrackScrollWidth(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: railWrapper,
+        pin: true,
+        scrub: 1,
+        start: "top top",
+        end: () => `+=${railTrack.scrollWidth - window.innerWidth + 300}`,
+        invalidateOnRefresh: true
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       7. PARALLAX STATEMENT (yPercent: 20)
+       -------------------------------------------------------------------------- */
+    gsap.to("#statement-bg", {
+      yPercent: 20,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#statement",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       8. REVERSE COLUMNS VERTICAL PARALLAX
+       -------------------------------------------------------------------------- */
+    gsap.utils.toArray('.col-parallax-up').forEach(col => {
+      gsap.to(col, {
+        yPercent: -20,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#kinetics",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+    });
+
+    gsap.utils.toArray('.col-parallax-down').forEach(col => {
+      gsap.to(col, {
+        yPercent: 20,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#kinetics",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+    });
+
+    /* --------------------------------------------------------------------------
+       9. SHADE RANGE SELECTOR & INTERACTION
+       -------------------------------------------------------------------------- */
+    function selectSwatch(cardElement, shadeName, hexColor) {
+      document.querySelectorAll('.swatch-card').forEach(c => c.classList.remove('active'));
+      cardElement.classList.add('active');
+      
+      // Gentle glow pulse animation
+      gsap.fromTo('#shades-hero', 
+        { filter: 'brightness(1.1) saturate(1.2)' },
+        { filter: 'brightness(0.95) saturate(1.0)', duration: 0.8, ease: "power2.out" }
+      );
+    }
+
+    /* --------------------------------------------------------------------------
+       10. NEWSLETTER & SHOP MODAL
+       -------------------------------------------------------------------------- */
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const toast = document.getElementById('newsletter-toast');
+      const input = document.getElementById('newsletter-email');
+      input.value = '';
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 5000);
+    }
+
+    function openShopModal(productName = 'BLOOM ROUGE COUTURE') {
+      document.getElementById('modal-product-title').textContent = productName;
+      document.getElementById('shop-modal').classList.add('open');
+    }
+
+    function closeShopModal(e) {
+      document.getElementById('shop-modal').classList.remove('open');
+    }
+
+    /* --------------------------------------------------------------------------
+       11. FINAL REFRESH FOR GSAP SCROLLTRIGGER
+       -------------------------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      ScrollTrigger.refresh();
+    });
+  </script>
+</body>
+</html>

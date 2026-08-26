@@ -1,0 +1,12 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor files
+.vscode/
+.idea/
+
+# Raw heavy source videos (extracted to frames)
+/lipstick-story.mp4
+/ROUGELEVRE.mp4
